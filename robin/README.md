@@ -21,10 +21,18 @@ python3 -m robin.run
 - `/linux status` معلومات نظام أساسية للقراءة فقط.
 - `/linux disk` مساحة الأقراص.
 - `/linux memory` الذاكرة.
-- `/web https://example.com` جلب صفحة HTTPS عامة (حد أقصى 1 MiB).\n- `/github read` قراءة صندوق الرسائل المشترك في `robin/bridge/messages.json`.\n- `/github send نص` إرسال رسالة إلى الصندوق ليتمكن ChatGPT من قراءتها عبر ربط GitHub.
+- `/web https://example.com` جلب صفحة HTTPS عامة (حد أقصى 1 MiB).
+- `/github read` قراءة صندوق الرسائل المشترك في `robin/bridge/messages.json`.
+- `/github send نص` إرسال رسالة إلى الصندوق ليتمكن ChatGPT من قراءتها عبر ربط GitHub.
 - `/quit` خروج.
 
-## ربط GitHub والتواصل مع ChatGPT\n- يقرأ روبن ويكتب في ملف صندوق واحد ثابت: `robin/bridge/messages.json` داخل `q97mi/HACK`.\n- يتطلب ذلك متغير البيئة `ROBIN_GITHUB_TOKEN`، ويجب أن يكون الرمز Fine-grained ومحدداً بمستودع `q97mi/HACK` فقط وبصلاحية Contents: Read and write.\n- لا ترسل الرمز في الدردشة ولا تحفظه في GitHub؛ ضعه في Secrets/Environment Variables لدى الاستضافة أو في بيئة التشغيل المحلية.\n- هذا صندوق رسائل غير فوري: يستطيع ChatGPT قراءة الرسائل عندما يفتح المستودع، لكن لا يوجد اتصال داخلي مباشر أو محادثة تلقائية بين روبن وChatGPT.\n\n## الذكاء الاصطناعي والمفاتيح
+## ربط GitHub والتواصل مع ChatGPT
+- يقرأ روبن ويكتب في ملف صندوق واحد ثابت: `robin/bridge/messages.json` داخل `q97mi/HACK`.
+- يتطلب ذلك متغير البيئة `ROBIN_GITHUB_TOKEN`، ويجب أن يكون الرمز Fine-grained ومحدداً بمستودع `q97mi/HACK` فقط وبصلاحية Contents: Read and write.
+- لا ترسل الرمز في الدردشة ولا تحفظه في GitHub؛ ضعه في Secrets/Environment Variables لدى الاستضافة أو في بيئة التشغيل المحلية.
+- هذا صندوق رسائل غير فوري: يستطيع ChatGPT قراءة الرسائل عندما يفتح المستودع، لكن لا يوجد اتصال داخلي مباشر أو محادثة تلقائية بين روبن وChatGPT.
+
+## الذكاء الاصطناعي والمفاتيح
 هذه نسخة أولية وليست نموذجاً لغوياً بحجم ChatGPT. طبقة المحادثة حالياً بسيطة وقابلة للربط لاحقاً بمزوّد نموذج تختاره. أي مفتاح API مستقبلي يجب أن يبقى في متغير بيئة محلي أو Secret مخصص، ولا يُحفظ في المستودع أو السجلات.
 
 ## مبدأ الأمان
