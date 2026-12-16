@@ -15,6 +15,8 @@ HELP = """أنا روبن، مساعد Linux وبحث عام تجريبي.
   /linux memory         الذاكرة
   /linux identity       هوية العملية الحالية
   /web https://...      قراءة صفحة HTTPS عامة
+  /github read           قراءة صندوق الرسائل المشترك في GitHub
+  /github send <نص>     إرسال رسالة إلى صندوق GitHub ليطّلع عليها ChatGPT
   /quit                 خروج
 
 ملاحظة: أوامر Linux للقراءة فقط، ولا أنفذ أوامر shell حرة.
@@ -43,6 +45,20 @@ def main() -> None:
             action = line.split(maxsplit=1)[1].strip()
             print("روبن >")
             print(linux_readonly(action))
+            continue
+        if line == "/github read":
+            try:
+                messages = read_messages()
+                print("روبن > رسائل الصندوق:")
+                print(messages if messages else "لا توجد رسائل بعد.")
+            except GitHubBridgeError as exc:
+                print(f"روبن > {exc}")
+            continue
+        if line.startswith("/github send "):
+            try:
+                print("روبن >", send_message(line[len("/github send "):]))
+            except GitHubBridgeError as exc:
+                print(f"روبن > {exc}")
             continue
         if line.startswith("/web "):
             url = line.split(maxsplit=1)[1].strip()
