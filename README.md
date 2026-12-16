@@ -20,7 +20,7 @@ python run.py
 من جذر المستودع:
 
 ```bash
-python3 robin/run.py
+python3 -m robin.run
 ```
 
 اكتب `/help` لعرض أوامر روبن.
